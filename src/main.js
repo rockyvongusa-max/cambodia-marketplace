@@ -27,19 +27,25 @@ function render() {
   header.className = 'topbar';
   header.innerHTML = `
     <div class="brand" data-route="#/">Marketplace</div>
-    <button class="btn primary" data-route="#/post">POST AD</button>
+    <div class="header-actions">
+      <button class="btn primary" data-route="#/post">POST AD</button>
+    </div>
   `;
   app.appendChild(header);
 
   const main = document.createElement('main');
   main.className = 'container';
 
-  if (route.page === 'home') {
-    renderHome(main);
-  } else if (route.page === 'post') {
-    renderPost(main);
-  } else if (route.page === 'detail') {
-    renderDetail(main, route.id);
+  try {
+    if (route.page === 'home') {
+      renderHome(main);
+    } else if (route.page === 'post') {
+      renderPost(main);
+    } else if (route.page === 'detail') {
+      renderDetail(main, route.id);
+    }
+  } catch (err) {
+    main.innerHTML = `<div class="detail"><h2>Page error</h2><pre>${err?.message || String(err)}</pre><button class="btn" data-route="#/">Home</button></div>`;
   }
 
   app.appendChild(main);
@@ -55,13 +61,12 @@ function render() {
     el.addEventListener('click', (e) => {
       const href = el.dataset.route;
       if (!href) return;
-      if (el.tagName === 'A' && el.hasAttribute('href')) {
-        e.preventDefault();
-      }
+      if (el.tagName === 'A' && el.hasAttribute('href')) e.preventDefault();
       navigate(href);
     });
   });
 }
 
 window.addEventListener('hashchange', render);
+window.addEventListener('DOMContentLoaded', render);
 window.addEventListener('load', render);

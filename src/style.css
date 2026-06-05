@@ -3,9 +3,7 @@
   color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -34,23 +32,12 @@ html, body {
   letter-spacing: -0.2px;
 }
 
+.header-actions { display: inline-flex; gap: 8px; }
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 18px 16px 40px;
-}
-
-.search {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-@media (min-width: 640px) {
-  .search {
-    grid-template-columns: 1fr 220px 180px auto;
-  }
 }
 
 .input, .select, .textarea {
@@ -73,12 +60,6 @@ html, body {
   gap: 10px;
 }
 
-@media (min-width: 640px) {
-  .form-row {
-    grid-template-columns: 2fr 1fr;
-  }
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -99,6 +80,17 @@ html, body {
   border-color: #0f172a;
 }
 
+.search {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 640px) {
+  .search { grid-template-columns: 1fr 220px 180px auto; }
+}
+
 .categories {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -107,9 +99,7 @@ html, body {
 }
 
 @media (min-width: 640px) {
-  .categories {
-    grid-template-columns: repeat(6, 1fr);
-  }
+  .categories { grid-template-columns: repeat(6, 1fr); }
 }
 
 .category {
@@ -132,15 +122,11 @@ html, body {
 }
 
 @media (min-width: 640px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (min-width: 1024px) {
-  .grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+  .grid { grid-template-columns: repeat(3, 1fr); }
 }
 
 .card {
@@ -148,11 +134,10 @@ html, body {
   border: 1px solid rgba(15, 15, 15, 0.08);
   border-radius: 14px;
   overflow: hidden;
+  cursor: pointer;
 }
 
-.card-body {
-  padding: 14px;
-}
+.card-body { padding: 14px; }
 
 .price {
   font-weight: 700;
@@ -197,4 +182,11 @@ html, body {
 .empty {
   color: #6b7280;
   padding: 24px 0;
+}
+
+.pagination {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
 }

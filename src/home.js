@@ -79,7 +79,9 @@ export function renderHome(root) {
     }
 
     page.forEach((ad) => {
-      const card = Object.assign(document.createElement('article'), { className: 'card', dataset: { route: `#/ad/${ad.id}` } });
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.route = `#/ad/${ad.id}`;
       card.innerHTML = `
         <div class="card-body">
           <div class="meta"><span class="condition">${ad.condition || 'Used'}</span><span>${ad.location || ''}</span><span>${timeAgo(ad.createdAt)}</span></div>
